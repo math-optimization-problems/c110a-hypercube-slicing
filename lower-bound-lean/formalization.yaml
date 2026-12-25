@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Lower Bound C_110a = S(7) >= 6 for the 7D Hypercube Edge-Slicing Number
+  description: >-
+    Lean 4.36.0 formalization proving that at least 6 real affine hyperplanes
+    are required to strictly slice all 448 edges of the 7-dimensional hypercube
+    {-1, 1}^7 via face restrictions, hyperoctahedral symmetry reduction across
+    228 canonical orientation classes for (n, m, k) = (7, 5, 5), and a flat
+    stack-based refutation checker verified by kernel reduction.
+  authors:
+    - G. Du
+  responsible_maintainers:
+    - G. Du
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+    - math.MG
+  msc2020:
+    - 52C35
+    - 05D05
+sources:
+  - title: Optimization Constants in Mathematics — Constant 110a (Slicing the seven-dimensional cube)
+    contributors:
+      - name: Damek Davis
+        role: maintainer
+      - name: Paata Ivanisvili
+        role: maintainer
+      - name: Terence Tao
+        role: maintainer
+    type: other
+    id: https://teorth.github.io/optimizationproblems/constants/110a.html
+    relationship: background
+    author_endorsement: not-contacted
+    note: Problem definition and previously reported bounds for C_110a.
+  - title: Six hyperplanes are necessary and sufficient to slice the seven-dimensional cube
+    authors:
+      - André Röhrig
+    type: other
+    id: https://github.com/AndreRoehrig/optimization-constants-certificates/tree/18baa7c843a60162988fe09e3715afe7cad65d5f/hypercube-slicing
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: Face-restriction, hyperoctahedral symmetry reduction, and coefficient-magnitude comparison method excluding 5-plane covers of Q_7.
+  - title: Hyperplane cuts of an n-cube
+    authors:
+      - Patrick E. O'Neil
+    type: paper
+    id: doi:10.1016/0012-365x(71)90025-2
+    relationship: background
+    author_endorsement: not-contacted
+    note: Early upper and lower bounds for hyperplane cuts of the n-cube.
+  - title: New Bounds for Hypercube Slicing Numbers
+    authors:
+      - M. Reza Emamy-Khansary
+      - Martin Ziegler
+    type: paper
+    id: doi:10.46298/dmtcs.2296
+    relationship: background
+    author_endorsement: not-contacted
+    note: Prior lower bound S(7) >= 5.
+  - title: On the coverings of the d-cube for d <= 6
+    authors:
+      - M. R. Emamy-K
+      - M. Ziegler
+    type: paper
+    id: doi:10.1016/j.dam.2008.05.023
+    relationship: background
+    author_endorsement: not-contacted
+    note: Background on small-dimension hypercube edge-slicing numbers.
+  - title: Improved Upper Bounds for Slicing the Hypercube
+    authors:
+      - Duncan Soiffer
+      - Nathaniel Itty
+      - Christopher D. Rosin
+      - Blake Bruell
+      - Mason DiCicco
+      - Gábor N. Sárközy
+      - Ryan Offstein
+      - Daniel Reichman
+    type: paper
+    id: https://arxiv.org/abs/2602.16807
+    relationship: background
+    author_endorsement: not-contacted
+    note: Records the 5-plane 440-edge configuration and poses the 5-plane covering question for Q_7.
+related_formalizations:
+  - title: Lean 4 formalization of S(7) = 6 (hypercube-slicing)
+    authors: ["André Röhrig"]
+    id: https://github.com/AndreRoehrig/optimization-constants-certificates/blob/18baa7c843a60162988fe09e3715afe7cad65d5f/hypercube-slicing/lean/Hypercube.lean
+    relationship: independent
+    note: >-
+      Independent Lean 4.36.0 formalization and certificate generator; no Lean code or certificate data were copied.
+status:
+  scope: >-
+    Proves Hypercube110a.hypercube7_slicing_ge_6 and
+    Hypercube110a.hypercube7_slicing_sInf_ge_6 in Solution.lean with zero
+    sorry; Challenge.lean retains two intentional sorry placeholders for
+    Comparator checking and has zero local imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Hypercube110a.hypercube7_slicing_ge_6
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: Hypercube110a.hypercube7_slicing_sInf_ge_6
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      prompting_notes: >-
+        AI assistance was used for Lean 4 formalization, symmetry-reduction
+        checker proofs, and formatting of the finite refutation certificates
+        for (n, m, k) = (2, 1, 1), (3, 2, 2), (4, 3, 3), (5, 4, 4), and
+        (7, 5, 5).
+fidelity:
+  divergences: none
+review:
+  status: unreviewed
+alignment:
+  namespace: Hypercube110a
+  statements:
+    - source: No five or fewer real affine hyperplanes slice all 448 edges of {-1, 1}^7
+      lean: Hypercube110a.hypercube7_slicing_ge_6
+      module: Solution
+      challenge_module: Challenge
+      status: proved
+    - source: Lower bound 6 <= S(7) stated using sInf
+      lean: Hypercube110a.hypercube7_slicing_sInf_ge_6
+      module: Solution
+      challenge_module: Challenge
+      status: proved
